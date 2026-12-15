@@ -1,0 +1,17 @@
+PURCHASED MOVE / UNDO CONTROLS - UPDATED BEHAVIOUR
+
+- Add Moves and Undo Moves must be purchased from Item Shop using coins.
+- Purchase cost is deducted immediately and the purchased quantity is stored.
+- The side panel shows Add 1 Move (X available) only when move tokens remain.
+- Each Add 1 Move click consumes exactly ONE token and adds exactly ONE move.
+- The side panel shows Undo Last Move (X available) only when undo tokens remain.
+- Each Undo click consumes exactly ONE token and reverses exactly ONE valid move.
+- Remaining quantities update immediately; the side button disappears at zero.
+- Purchased controls work in both Normal and Challenge modes.
+- Item Shop contains purchase options only; it does not contain use-item buttons.
+- The existing +5/+10/+20 move packs and 1/3/5 undo packs remain purchase bundles.
+- Existing hint purchase and free Normal hints remain unchanged.
+
+Validation performed for this update: all Java source files compile successfully;
+TestMazeQuest regression checks are run separately. A manual UI check on Windows
+is still recommended.

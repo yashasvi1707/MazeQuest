@@ -1,0 +1,45 @@
+MAZE QUEST - FEATURE CHECK REPORT
+Build: Visual Level Map + One-Use Purchased Controls
+
+LEVEL MAP / PROGRESSION
+1. Starting Normal or Challenge opens the new visual 12-level map.
+2. Every stage has a custom procedural thumbnail, stage name, and themed icon.
+3. Stage names and artwork accents adapt to the selected world: Classic, Forest,
+   Ice, or Volcano.
+4. Level 1 is available initially. A later level unlocks when the previous level
+   has a saved star result in either Normal or Challenge mode.
+5. Completed cards show a green completion state and the best saved star rating.
+   The next available level is highlighted; future levels have a lock overlay.
+6. Existing maze-records.properties data is reused. No new progress file is needed.
+
+PURCHASED CONTROLS
+1. Add 1 Move and Undo Last Move appear in the gameplay side panel only while
+   purchased tokens remain.
+2. One click consumes exactly one token. Add 1 Move adds one move; Undo Last Move
+   reverses exactly one valid previous move.
+3. Both purchased controls work in Normal and Challenge modes.
+4. The Item Shop is for purchases only; it does not show duplicate use buttons.
+5. A failed undo does not consume a token.
+
+OTHER EXISTING FEATURES
+- Four worlds with separate palettes, hazards, and unlock prices remain intact.
+- Twelve progressively larger randomized mazes remain intact.
+- Normal hints, Challenge restrictions on hints/solution reveal, treasure rewards,
+  coins, timer, pause, restart, result dialog, and local player profiles remain.
+- Character collection remains removed, and sound remains removed.
+
+VALIDATION PERFORMED
+- All Java source files compiled successfully with javac.
+- TestMazeQuest regression suite passed (maze generation, path validity, obstacles,
+  treasures, undo, move-limit recovery, and extra moves).
+- Swing application launch smoke test ran under a virtual display without startup
+  exceptions. The window remained open until the smoke-test timeout.
+- A final native Windows visual check is still recommended.
+
+RUN
+    javac -encoding UTF-8 src/*.java
+    java -cp src GameWindow
+
+REGRESSION TESTS (Windows)
+    javac -encoding UTF-8 src/*.java TestMazeQuest.java
+    java -cp src;. TestMazeQuest
